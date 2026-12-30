@@ -1,8 +1,8 @@
 {
   "name": "@local/dsh-plugin-starter",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "private": true,
-  "description": "A zero-dependency DeepSeek Harness plugin starter with an agent tool, a clickable composer status strip, a session cost and weekly all-session spend popup, and account balance details.",
+  "description": "A zero-dependency DeepSeek Harness plugin for estimated session cost, account balance, and weekly all-session spend statistics, with a clickable composer status strip and popup.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ricemaster/dsh-session-cost.git"

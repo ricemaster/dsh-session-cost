@@ -1,6 +1,6 @@
-# DSH 插件脚手架：会话费用与本周统计
+# DSH 会话费用与本周统计
 
-一个零运行时依赖的 DeepSeek Harness（DSH）双端插件，用于在消息输入框下方显示当前会话费用估算和已登录账户余额，并在弹层中查看账户拆分、本周每日花费和本周总花费。项目同时保留 `starter_hello` 示例工具，可作为开发自有插件的起点。
+一个零运行时依赖的 DeepSeek Harness（DSH）双端插件，用于在消息输入框下方显示当前会话费用估算和已登录账户余额，并在弹层中查看账户拆分、本周每日花费和本周总花费。项目同时保留 `starter_hello` 示例工具，便于快速验证工具调用是否可用。
 
 - **Host 端**：注册示例 Agent 工具 `starter_hello`；通过 `sessionProjections` 注册 `starterCost` 投影，按模型、计费时段与 token 用量估算当前会话费用；另有一个 Host 聚合器按北京时间汇总所有会话的每日费用，并使用 DSH 内置 JSON 存储持久化。
 - **Client 端**：在消息输入框下方（`conversation.composer.dock`）显示可点击的状态条；点击后弹出本会话估算、账户总额/充值/赠送金额，以及本周周一到今天的每日花费估算。
@@ -33,7 +33,7 @@ cd dsh-session-cost
 
 安装目录应直接包含 `package.json`、`cordis.patch.yml`、`index.js` 和 `client.js`。
 
-本包是本地私有 bundle（`private: true`，包名 `@local/dsh-plugin-starter`），不通过 npm 发布；使用时安装克隆/解压后的本地目录即可。
+本包是本地私有 bundle（`private: true`，包名 `@local/dsh-plugin-starter`，DSH 中的显示名为“会话费用与本周统计”），不通过 npm 发布；使用时安装克隆/解压后的本地目录即可。
 
 ### 2. 安装到 DSH
 
@@ -269,7 +269,7 @@ npm test           # 运行 Host 与 Client 单元测试
 npm run check      # 以上全部 + JS 语法检查
 ```
 
-当前基线为 23 项测试（`npm test`）。其中周聚合测试覆盖北京时间周界、跨会话合计、fork 继承前缀去重、子智能体会话、跨午夜 attempt 替换、启动期间事件缓冲、重启幂等、价格指纹失效、会话删除/超前进度触发重建、JSON 单元适配以及 source-mode Remote 标记。测试不模拟完整浏览器 DOM；本次已在真实 Windows 桌面窗口中确认状态条点击、弹层内容、Escape 关闭，以及弹层打开期间金额随 Host 事件刷新。
+当前基线为 24 项测试（`npm test`）。其中周聚合测试覆盖北京时间周界、跨会话合计、fork 继承前缀去重、子智能体会话、跨午夜 attempt 替换、启动期间事件缓冲、重启幂等、价格指纹失效、会话删除/超前进度触发重建、JSON 单元适配以及 source-mode Remote 标记；清单测试会校验中英文插件显示名。测试不模拟完整浏览器 DOM；本次已在真实 Windows 桌面窗口中确认状态条点击、弹层内容、Escape 关闭，以及弹层打开期间金额随 Host 事件刷新。
 
 让本地代码生效：在 DSH 的 Plugins 页面对本插件重新启用即可触发重载；如果页面未更新，重新打开或刷新页面。更新后以实际界面和 `cordis_inspect` 的实时注册结果为准。
 

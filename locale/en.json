@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Plugin starter",
+    "title": "Session cost & weekly stats",
     "description": "Adds the starter_hello agent tool and a composer status strip showing estimated current-session cost plus the signed-in DeepSeek account balance. Click the strip for a popup with the session estimate, total/recharge/bonus wallet amounts, this week's Monday-to-today estimated spend across all sessions, and its weekly total. Greeting, currency, and pricing are configurable; costs are estimates, not billing records."
   }
 }

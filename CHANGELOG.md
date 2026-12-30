@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.12
+
+- Plugin listing: rename the visible plugin from “插件脚手架” / “Plugin starter” to “会话费用与本周统计” / “Session cost & weekly stats”; update the README title and package description to match.
+- Compatibility: retain the internal package name, plugin row id, CSS/DOM prefixes, and storage keys so existing installations, configuration, and the weekly cost cache continue to work.
+
 ## 0.2.11
 
 - Client: replace the embedded color wallet PNG with an inline monochrome outline wallet icon using `currentColor`, a 16px viewBox, 1px regular stroke, and `non-scaling-stroke`, matching the host's “会话统计” / “Token用量” icon language in both the status strip and popup title.
