@@ -1,0 +1,57 @@
+{
+  "name": "@local/dsh-plugin-starter",
+  "version": "0.2.11",
+  "private": true,
+  "description": "A zero-dependency DeepSeek Harness plugin starter with an agent tool, a clickable composer status strip, a session cost and weekly all-session spend popup, and account balance details.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ricemaster/dsh-session-cost.git"
+  },
+  "homepage": "https://github.com/ricemaster/dsh-session-cost#readme",
+  "bugs": {
+    "url": "https://github.com/ricemaster/dsh-session-cost/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "scripts",
+    "test",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test --test-isolation=none",
+    "check": "npm run validate && node --check index.js && node --check client.js && npm test"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1",
+    "node": ">=24"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  }
+}
