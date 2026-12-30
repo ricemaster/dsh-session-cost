@@ -22,17 +22,27 @@
 
 ## 快速开始
 
-### 1. 从 npm 安装（推荐）
+### 1. 从 npm 安装
 
-在已安装 DSH CLI 的环境中执行：
+npm 包名为 `@ricemaster/dsh-session-cost`。安装前先确认 DSH 正在使用的 profile：**插件只在安装它的 profile 中生效**。
+
+**DSH Desktop（`desktop` profile）**
+
+打开侧边栏 **Plugins**，通过 **Add plugin** 安装 `@ricemaster/dsh-session-cost`，并确认插件已启用。Desktop 的内置 profile 由桌面应用管理，日常更新和卸载也建议在 **Plugins** 页面完成。
+
+**DSH Web（`web` profile）**
+
+在已安装 DSH CLI 且 `dsh` 命令可用的环境中执行：
 
 ```sh
 dsh plugin --profile web add @ricemaster/dsh-session-cost
 ```
 
-该命令会从 npm 安装 `@ricemaster/dsh-session-cost` 作为 `web` profile 的 bundle 并启用它。需要 `dsh` 和 `pnpm` 在 `PATH` 中；安装完成后打开 DSH 的 **Plugins** 页面确认插件已启用。如果使用其他 profile，将 `web` 换成对应名称；Desktop 的内置 profile 请在 **Plugins** 页面安装和管理。
+该命令只修改 `web` profile 的依赖和 bundle 列表，不会影响 `desktop` profile。安装到 `web` 后需要启动 `dsh --profile web` 对应的 Web 实例，DSH Desktop 不会读取它。在 DSH 的终端里可以用 `$env:DSH_PROFILE`（PowerShell）或 `echo $DSH_PROFILE`（sh）查看当前会话的 profile。
 
-> **从旧版升级**：0.3.0 起 npm 包名为 `@ricemaster/dsh-session-cost`。如果此前按旧版 README 以本地目录或 `link:` 方式安装过 `@local/dsh-plugin-starter`，请先在 **Plugins** 页面移除旧插件，再安装 npm 版本，避免重复加载。插件行 ID、CSS 前缀、存储键、Remote 命名空间和 `starter_hello` 工具名保持不变。
+命令行安装需要 `dsh` 在 `PATH` 中；如果使用独立安装的 DSH CLI，还需要 `pnpm` 在 `PATH` 中。如果提示找不到 `dsh`，把 DSH Desktop 安装目录下的 `resources\runtime\cli\bin` 加入用户 `PATH`，然后重新打开终端（默认安装位置通常为 `%LOCALAPPDATA%\Programs\DeepSeek Harness`）；也可以直接调用该目录中的 `dsh.cmd`。DSH Desktop 随附的 `dsh.cmd` 会使用应用内置的包管理器。
+
+> **从旧版升级**：0.3.0 起 npm 包名为 `@ricemaster/dsh-session-cost`。如果此前以本地目录或 `link:` 方式安装过 `@local/dsh-plugin-starter`，请在对应 profile 中移除旧插件后再安装 npm 版本，避免重复加载。插件行 ID、CSS 前缀、存储键、Remote 命名空间和 `starter_hello` 工具名保持不变。
 
 ### 2. 从本地目录安装（开发）
 
@@ -80,9 +90,9 @@ cd dsh-session-cost
 
 ### 6. 更新、停用或卸载
 
-- 更新（npm 安装）：运行 `dsh plugin --profile web add @ricemaster/dsh-session-cost@latest`，或在 **Plugins** 页面更新并重新启用本插件；若页面没有更新，刷新页面或重启 DSH。
-- 更新（本地开发）：拉取仓库最新代码后，在 **Plugins** 页面重新启用本插件。
-- 停用或卸载：在 **Plugins** 页面关闭或移除本插件；卸载 npm 包也可以运行 `dsh plugin --profile web remove @ricemaster/dsh-session-cost`。
+- 更新（DSH Web 的 npm 安装）：运行 `dsh plugin --profile web add @ricemaster/dsh-session-cost@latest`，或在该 profile 的 **Plugins** 页面更新并重新启用本插件；若页面没有更新，刷新页面或重启 DSH。
+- 更新（DSH Desktop 或本地开发）：在 **Plugins** 页面更新并重新启用本插件；本地开发时先拉取仓库最新代码。
+- 停用或卸载：在对应 profile 的 **Plugins** 页面关闭或移除本插件；DSH Web 的 npm 安装也可以运行 `dsh plugin --profile web remove @ricemaster/dsh-session-cost`。
 - 配置：见下文[配置](#配置)一节；周统计的时区和聚合口径见[周每日聚合与持久化](#周每日聚合与持久化)。
 
 ## 项目结构
@@ -235,6 +245,14 @@ Client 弹层：本周周一到今天的每日列表
 > 费用是**估算值，不是账单或扣费凭证**：它不包含单独计费的工具（搜索、OCR、TTS 等），不模拟 Platform 充值/赠金抵扣顺序，也不保证与官方结算完全一致。价格可能调整，请以官方页面和实际账单为准。
 
 ## 常见问题
+
+### 为什么 `dsh plugin --profile web add ...` 成功，重启 DSH 后却看不到插件？
+
+通常是 profile 不一致。`--profile web` 只安装到 `web` profile，而 DSH Desktop 使用单独的 `desktop` profile，两者的依赖和 bundle 列表相互独立。DSH Desktop 请在 **Plugins** 页面安装或启用插件；在 DSH 的终端里可用 `$env:DSH_PROFILE`（PowerShell）或 `echo $DSH_PROFILE`（sh）确认当前会话使用的 profile。如果并没有使用 `web` profile，可以用 `dsh plugin --profile web remove @ricemaster/dsh-session-cost` 清理那份独立安装。
+
+### 执行 `dsh` 时提示“无法将 dsh 项识别为 cmdlet、函数、脚本文件或可运行程序的名称”怎么办？
+
+这是终端找不到 `dsh` 命令，不是插件安装失败。把 DSH Desktop 安装目录下的 `resources\runtime\cli\bin` 加入用户 `PATH` 后重新打开终端（默认安装位置通常为 `%LOCALAPPDATA%\Programs\DeepSeek Harness`）；也可以直接调用该目录中的 `dsh.cmd`。加入 `PATH` 后可用 `Get-Command dsh` 确认解析到的位置。
 
 ### 为什么没有看到状态条？
 

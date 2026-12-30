@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Docs: clarify that `dsh plugin --profile web add ...` installs only into the `web` profile, while DSH Desktop uses its separately managed `desktop` profile and should install, update, and remove the plugin through the **Plugins** page.
+- Docs: document the `$env:DSH_PROFILE` check, add a FAQ for a successful CLI install that is not visible after restarting Desktop, add a FAQ for `dsh` not being found, and explain how to add the bundled DSH CLI directory to `PATH`.
+- Docs: scope the update and remove commands to the matching profile and clarify the legacy local-package migration.
+
 ## 0.3.0
 
 - Packaging: rename the package from the private local name `@local/dsh-plugin-starter` to the public npm package `@ricemaster/dsh-session-cost`, add `publishConfig.access: "public"`, and run the full check before publishing.

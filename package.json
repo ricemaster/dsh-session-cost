@@ -1,6 +1,6 @@
 {
   "name": "@ricemaster/dsh-session-cost",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A zero-dependency DeepSeek Harness plugin for estimated session cost, account balance, and weekly all-session spend statistics, with a clickable composer status strip and popup.",
   "repository": {
     "type": "git",
