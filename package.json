@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-plugin-starter",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "private": true,
   "description": "A zero-dependency DeepSeek Harness plugin for estimated session cost, account balance, and weekly all-session spend statistics, with a clickable composer status strip and popup.",
   "repository": {

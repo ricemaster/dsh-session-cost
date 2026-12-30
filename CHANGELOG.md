@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.13
+
+- Client: rename the weekly popup section heading from “本周统计” / “Weekly stats” to “本周全局花费” / “Weekly overall spend” to clarify that the daily breakdown covers every session in the current profile. The “本周总花费” / “Weekly total” section is unchanged.
+- Docs/tests: update the README usage, FAQ and boundary descriptions and the client assertions to match the new heading.
+
 ## 0.2.12
 
 - Plugin listing: rename the visible plugin from “插件脚手架” / “Plugin starter” to “会话费用与本周统计” / “Session cost & weekly stats”; update the README title and package description to match.

@@ -156,7 +156,7 @@ test('client factory registers dictionaries, slot entry, balance reader, and acc
       accountTotalLabel: 'Account total',
       rechargeLabel: 'Recharge',
       bonusLabel: 'Bonus',
-      dailyLabel: 'Weekly stats',
+      dailyLabel: 'Weekly overall spend',
       weekTotalLabel: 'Weekly total',
       weekLoading: 'Loading…',
       weekUnavailable: 'Daily estimates unavailable',
@@ -183,7 +183,7 @@ test('client factory registers dictionaries, slot entry, balance reader, and acc
       accountTotalLabel: '账户总额',
       rechargeLabel: '充值金额',
       bonusLabel: '赠送金额',
-      dailyLabel: '本周统计',
+      dailyLabel: '本周全局花费',
       weekTotalLabel: '本周总花费',
       weekLoading: '加载中…',
       weekUnavailable: '每日估算暂不可用',
@@ -373,7 +373,7 @@ test('client status strip uses a single-color outline wallet icon and matches ho
   assert.match(source, /账户总额/)
   assert.match(source, /充值金额/)
   assert.match(source, /赠送金额/)
-  assert.match(source, /本周统计/)
+  assert.match(source, /本周全局花费/)
   assert.match(source, /本周总花费/)
   assert.match(source, /data-starter-week-total/)
   assert.match(source, /\.dsh-plugin-starter__total \{[\s\S]{0,500}?border-top: 0\.5px solid var\(--dsw-alias-border-l2\)/)
