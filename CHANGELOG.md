@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Packaging: rename the package from the private local name `@local/dsh-plugin-starter` to the public npm package `@ricemaster/dsh-session-cost`, add `publishConfig.access: "public"`, and run the full check before publishing.
+- Installation: document and support `dsh plugin --profile web add @ricemaster/dsh-session-cost`; keep local-directory installation as the development workflow.
+- Compatibility: update the bundle patch module name, Client factory and Remote contribution identifiers, and the Host plugin ID to the new package name. Keep the plugin row id, CSS/DOM prefixes, storage keys, Remote namespace/service, and `starter_hello` tool name so existing configuration and cached weekly data continue to work.
+- Migration: existing local/link installations under `@local/dsh-plugin-starter` must be removed and reinstalled from npm or the local directory.
+- Tests/docs: update the README quick start, update/remove commands, configuration examples, and package assertions.
+
 ## 0.2.13
 
 - Client: rename the weekly popup section heading from “本周统计” / “Weekly stats” to “本周全局花费” / “Weekly overall spend” to clarify that the daily breakdown covers every session in the current profile. The “本周总花费” / “Weekly total” section is unchanged.

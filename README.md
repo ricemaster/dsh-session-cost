@@ -22,7 +22,19 @@
 
 ## 快速开始
 
-### 1. 获取插件目录
+### 1. 从 npm 安装（推荐）
+
+在已安装 DSH CLI 的环境中执行：
+
+```sh
+dsh plugin --profile web add @ricemaster/dsh-session-cost
+```
+
+该命令会从 npm 安装 `@ricemaster/dsh-session-cost` 作为 `web` profile 的 bundle 并启用它。需要 `dsh` 和 `pnpm` 在 `PATH` 中；安装完成后打开 DSH 的 **Plugins** 页面确认插件已启用。如果使用其他 profile，将 `web` 换成对应名称；Desktop 的内置 profile 请在 **Plugins** 页面安装和管理。
+
+> **从旧版升级**：0.3.0 起 npm 包名为 `@ricemaster/dsh-session-cost`。如果此前按旧版 README 以本地目录或 `link:` 方式安装过 `@local/dsh-plugin-starter`，请先在 **Plugins** 页面移除旧插件，再安装 npm 版本，避免重复加载。插件行 ID、CSS 前缀、存储键、Remote 命名空间和 `starter_hello` 工具名保持不变。
+
+### 2. 从本地目录安装（开发）
 
 将本仓库克隆到本地，或在 GitHub 页面下载 ZIP 后解压：
 
@@ -32,10 +44,6 @@ cd dsh-session-cost
 ```
 
 安装目录应直接包含 `package.json`、`cordis.patch.yml`、`index.js` 和 `client.js`。
-
-本包是本地私有 bundle（`private: true`，包名 `@local/dsh-plugin-starter`，DSH 中的显示名为“会话费用与本周统计”），不通过 npm 发布；使用时安装克隆/解压后的本地目录即可。
-
-### 2. 安装到 DSH
 
 1. 打开 DSH 的 **Plugins** 页面。
 2. 点击 **Add plugin**，选择上一步得到的插件目录。
@@ -72,8 +80,9 @@ cd dsh-session-cost
 
 ### 6. 更新、停用或卸载
 
-- 更新：拉取仓库最新代码后，在 **Plugins** 页面重新启用本插件；若页面没有更新，刷新页面或重启 DSH。
-- 停用或卸载：在 **Plugins** 页面关闭或移除本插件。
+- 更新（npm 安装）：运行 `dsh plugin --profile web add @ricemaster/dsh-session-cost@latest`，或在 **Plugins** 页面更新并重新启用本插件；若页面没有更新，刷新页面或重启 DSH。
+- 更新（本地开发）：拉取仓库最新代码后，在 **Plugins** 页面重新启用本插件。
+- 停用或卸载：在 **Plugins** 页面关闭或移除本插件；卸载 npm 包也可以运行 `dsh plugin --profile web remove @ricemaster/dsh-session-cost`。
 - 配置：见下文[配置](#配置)一节；周统计的时区和聚合口径见[周每日聚合与持久化](#周每日聚合与持久化)。
 
 ## 项目结构
@@ -154,7 +163,7 @@ cd dsh-session-cost
 ```yaml
 - insert:
     - id: dsh-plugin-starter
-      name: '@local/dsh-plugin-starter'
+      name: '@ricemaster/dsh-session-cost'
       config:
         greeting: '你好'
         target: '朋友'
@@ -269,7 +278,7 @@ npm test           # 运行 Host 与 Client 单元测试
 npm run check      # 以上全部 + JS 语法检查
 ```
 
-当前基线为 24 项测试（`npm test`）。其中周聚合测试覆盖北京时间周界、跨会话合计、fork 继承前缀去重、子智能体会话、跨午夜 attempt 替换、启动期间事件缓冲、重启幂等、价格指纹失效、会话删除/超前进度触发重建、JSON 单元适配以及 source-mode Remote 标记；清单测试会校验中英文插件显示名。测试不模拟完整浏览器 DOM；本次已在真实 Windows 桌面窗口中确认状态条点击、弹层内容、Escape 关闭，以及弹层打开期间金额随 Host 事件刷新。
+当前基线为 25 项测试（`npm test`）。其中周聚合测试覆盖北京时间周界、跨会话合计、fork 继承前缀去重、子智能体会话、跨午夜 attempt 替换、启动期间事件缓冲、重启幂等、价格指纹失效、会话删除/超前进度触发重建、JSON 单元适配以及 source-mode Remote 标记；清单测试会校验中英文插件显示名，以及 npm 包名、公开发布设置和发布前检查。测试不模拟完整浏览器 DOM；本次已在真实 Windows 桌面窗口中确认状态条点击、弹层内容、Escape 关闭，以及弹层打开期间金额随 Host 事件刷新。
 
 让本地代码生效：在 DSH 的 Plugins 页面对本插件重新启用即可触发重载；如果页面未更新，重新打开或刷新页面。更新后以实际界面和 `cordis_inspect` 的实时注册结果为准。
 

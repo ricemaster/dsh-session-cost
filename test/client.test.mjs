@@ -292,7 +292,7 @@ test('client factory registers dictionaries, slot entry, balance reader, and acc
   assert.equal(remoteMounts.length, 1)
   assert.equal(remoteMounts[0].package, PACKAGE_NAME)
   assert.deepEqual(plain(remoteMounts[0].descriptors), [{
-    id: '@local/dsh-plugin-starter#starterCost/week',
+    id: '@ricemaster/dsh-session-cost#starterCost/week',
     service: 'starterCostRemote',
     namespace: 'starterCost',
     method: 'week',

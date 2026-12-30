@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-plugin-starter',
+  id: '@ricemaster/dsh-session-cost',
   factory(require) {
     const React = require('react')
     const { createPortal } = require('react-dom')
@@ -11,10 +11,10 @@ window.__ModuleLoader__.load({
     // fallback. The descriptor has no parameters, so no generated Zod codec is
     // needed and the client remains build-free and dependency-free.
     const COST_REMOTE_CONTRIBUTION = Object.freeze({
-      package: '@local/dsh-plugin-starter',
+      package: '@ricemaster/dsh-session-cost',
       descriptors: Object.freeze([
         Object.freeze({
-          id: '@local/dsh-plugin-starter#starterCost/week',
+          id: '@ricemaster/dsh-session-cost#starterCost/week',
           service: 'starterCostRemote',
           namespace: 'starterCost',
           method: 'week',

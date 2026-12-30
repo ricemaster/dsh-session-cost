@@ -1,7 +1,7 @@
 /** Constants and configuration handling shared by the Host modules. */
 import { DEFAULT_HOLIDAYS, DEFAULT_PRICING } from './cost.js'
 
-export const PLUGIN_ID = '@local/dsh-plugin-starter'
+export const PLUGIN_ID = '@ricemaster/dsh-session-cost'
 
 const BASE_DEFAULTS = Object.freeze({
   greeting: 'Hello',

@@ -1,7 +1,6 @@
 {
-  "name": "@local/dsh-plugin-starter",
-  "version": "0.2.13",
-  "private": true,
+  "name": "@ricemaster/dsh-session-cost",
+  "version": "0.3.0",
   "description": "A zero-dependency DeepSeek Harness plugin for estimated session cost, account balance, and weekly all-session spend statistics, with a clickable composer status strip and popup.",
   "repository": {
     "type": "git",
@@ -10,6 +9,9 @@
   "homepage": "https://github.com/ricemaster/dsh-session-cost#readme",
   "bugs": {
     "url": "https://github.com/ricemaster/dsh-session-cost/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "exports": {
@@ -35,7 +37,8 @@
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "test": "node --test --test-isolation=none",
-    "check": "npm run validate && node --check index.js && node --check client.js && npm test"
+    "check": "npm run validate && node --check index.js && node --check client.js && npm test",
+    "prepublishOnly": "npm run check"
   },
   "engines": {
     "dsh": "^0.4.0-rc.1",

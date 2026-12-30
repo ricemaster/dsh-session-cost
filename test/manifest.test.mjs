@@ -18,3 +18,11 @@ test('localized plugin titles describe cost and weekly statistics', () => {
   assert.equal(zh.meta.title, '会话费用与本周统计')
   assert.equal(en.meta.title, 'Session cost & weekly stats')
 })
+
+test('package is publishable under the documented npm name', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
+  assert.equal(pkg.name, '@ricemaster/dsh-session-cost')
+  assert.notEqual(pkg.private, true)
+  assert.equal(pkg.publishConfig?.access, 'public')
+  assert.equal(pkg.scripts?.prepublishOnly, 'npm run check')
+})

@@ -1,4 +1,4 @@
 - insert:
     - id: dsh-plugin-starter
-      name: '@local/dsh-plugin-starter'
+      name: '@ricemaster/dsh-session-cost'
       config: {}
